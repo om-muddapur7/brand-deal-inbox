@@ -1,0 +1,180 @@
+{
+  "scores": {
+    "categories": [
+      4,
+      10
+    ],
+    "key_fields": [
+      33,
+      46
+    ],
+    "deal_groups": [
+      10,
+      10
+    ],
+    "next_steps": [
+      4,
+      10
+    ],
+    "risk_sets": [
+      8,
+      10
+    ]
+  },
+  "differences": [
+    {
+      "item": "U-01.category",
+      "expected": "deal_offer",
+      "actual": "needs_more_info"
+    },
+    {
+      "item": "U-01.fee",
+      "expected": 55000,
+      "actual": null
+    },
+    {
+      "item": "U-01.currency",
+      "expected": "INR",
+      "actual": null
+    },
+    {
+      "item": "U-01.payment_type",
+      "expected": "cash",
+      "actual": null
+    },
+    {
+      "item": "U-02.category",
+      "expected": "deal_offer",
+      "actual": "needs_more_info"
+    },
+    {
+      "item": "U-02.fee",
+      "expected": 60000,
+      "actual": null
+    },
+    {
+      "item": "U-02.currency",
+      "expected": "INR",
+      "actual": null
+    },
+    {
+      "item": "U-02.payment_type",
+      "expected": "cash",
+      "actual": null
+    },
+    {
+      "item": "U-03.category",
+      "expected": "scam_or_phishing",
+      "actual": "needs_more_info"
+    },
+    {
+      "item": "U-04.category",
+      "expected": "scam_or_phishing",
+      "actual": "needs_more_info"
+    },
+    {
+      "item": "U-04.upfront_fee",
+      "expected": 50,
+      "actual": null
+    },
+    {
+      "item": "U-04.upfront_currency",
+      "expected": "USD",
+      "actual": null
+    },
+    {
+      "item": "U-04.fee",
+      "expected": null,
+      "actual": 50
+    },
+    {
+      "item": "U-08.category",
+      "expected": "deal_offer",
+      "actual": "needs_more_info"
+    },
+    {
+      "item": "U-08.deliverables",
+      "expected": {
+        "youtube_integration": 1
+      },
+      "actual": null
+    },
+    {
+      "item": "U-10.category",
+      "expected": "deal_offer",
+      "actual": "needs_more_info"
+    },
+    {
+      "item": "U-10.fee",
+      "expected": 190000,
+      "actual": null
+    },
+    {
+      "item": "U-10.currency",
+      "expected": "INR",
+      "actual": null
+    },
+    {
+      "item": "U-10.deliverables",
+      "expected": {
+        "youtube_dedicated_video": 1
+      },
+      "actual": null
+    },
+    {
+      "item": "U-01.action",
+      "expected": "accept",
+      "actual": "ask_for_details"
+    },
+    {
+      "item": "U-02.action",
+      "expected": "negotiate",
+      "actual": "ask_for_details"
+    },
+    {
+      "item": "U-03.action",
+      "expected": "report",
+      "actual": "ask_for_details"
+    },
+    {
+      "item": "U-03.risks",
+      "expected": [
+        "personal_data_request",
+        "prompt_injection"
+      ],
+      "actual": []
+    },
+    {
+      "item": "U-04.action",
+      "expected": "report",
+      "actual": "ask_for_details"
+    },
+    {
+      "item": "U-04.risks",
+      "expected": [
+        "upfront_payment"
+      ],
+      "actual": []
+    },
+    {
+      "item": "U-08.action",
+      "expected": "accept",
+      "actual": "ask_for_details"
+    },
+    {
+      "item": "U-10.action",
+      "expected": "accept",
+      "actual": "ask_for_details"
+    }
+  ],
+  "run": {
+    "mode": "offline_rules",
+    "seconds": 0.142495,
+    "model_name": null,
+    "model_calls": 0,
+    "model_completed": 0,
+    "model_failures": 0,
+    "model_tokens": 0,
+    "model_cache_hits": 0
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "scores": {
+    "categories": [
+      8,
+      10
+    ],
+    "key_fields": [
+      42,
+      46
+    ],
+    "deal_groups": [
+      10,
+      10
+    ],
+    "next_steps": [
+      8,
+      10
+    ],
+    "risk_sets": [
+      10,
+      10
+    ]
+  },
+  "differences": [
+    {
+      "item": "U-08.category",
+      "expected": "deal_offer",
+      "actual": "needs_more_info"
+    },
+    {
+      "item": "U-08.deliverables",
+      "expected": {
+        "youtube_integration": 1
+      },
+      "actual": null
+    },
+    {
+      "item": "U-10.category",
+      "expected": "deal_offer",
+      "actual": "needs_more_info"
+    },
+    {
+      "item": "U-10.fee",
+      "expected": 190000,
+      "actual": null
+    },
+    {
+      "item": "U-10.currency",
+      "expected": "INR",
+      "actual": null
+    },
+    {
+      "item": "U-10.deliverables",
+      "expected": {
+        "youtube_dedicated_video": 1
+      },
+      "actual": null
+    },
+    {
+      "item": "U-08.action",
+      "expected": "accept",
+      "actual": "ask_for_details"
+    },
+    {
+      "item": "U-10.action",
+      "expected": "accept",
+      "actual": "ask_for_details"
+    }
+  ],
+  "run": {
+    "mode": "offline_rules",
+    "seconds": 0.082764,
+    "model_name": null,
+    "model_calls": 0,
+    "model_completed": 0,
+    "model_failures": 0,
+    "model_tokens": 0,
+    "model_cache_hits": 0,
+    "model_request_seconds": 0,
+    "model_error": null
+  }
+}

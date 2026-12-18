@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brand Deal Inbox</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/dashboard.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="frame topbar-inner">
+      <a class="identity" href="/" aria-label="Brand Deal Inbox home"><span class="logo" aria-hidden="true"></span> Brand Deal Inbox</a>
+      <button id="import-toggle" class="button button-outline" type="button" aria-expanded="false" aria-controls="import-panel">
+        <span aria-hidden="true">↑</span> Load inbox
+      </button>
+    </div>
+  </header>
+
+  <main class="frame workspace">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="context" id="context">Sample inbox</p>
+        <h1 id="page-title">Inbox review</h1>
+        <p class="intro-copy">Review brand conversations, compare terms, and decide what to reply.</p>
+      </div>
+      <form id="export-form" class="exports" method="post" action="/api/download/report">
+        <input id="export-contents" type="hidden" name="contents">
+        <button id="export-summary" class="button button-outline" type="submit" formaction="/api/download/summary" disabled>Download summary</button>
+        <button id="export-report" class="button button-primary" type="submit" disabled>Download report <span aria-hidden="true">↓</span></button>
+      </form>
+    </section>
+
+    <section id="import-panel" class="import-panel" aria-labelledby="import-title" hidden>
+      <div class="section-head">
+        <h2 id="import-title">Load inbox</h2>
+        <button id="import-close" class="button button-text" type="button">Close</button>
+      </div>
+      <p>Files are processed by the local dashboard. An empty field uses the sample file.</p>
+      <form id="import-form">
+        <div class="file-fields">
+          <label for="inbox-file">Inbox JSON<input id="inbox-file" type="file" accept=".json,application/json"></label>
+          <label for="profile-file">Creator profile JSON <span>(optional)</span><input id="profile-file" type="file" accept=".json,application/json"></label>
+        </div>
+        <div class="form-actions">
+          <button id="analyze" class="button button-primary" type="submit">Analyze inbox</button>
+          <button id="reset-sample" class="button button-outline" type="button">Load sample</button>
+        </div>
+        <p id="import-error" class="error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <div id="metrics" class="metrics" aria-label="Inbox totals">
+      <div class="metric"><span>Emails processed</span><strong id="email-count">–</strong></div>
+      <div class="metric"><span>Conversations</span><strong id="deal-count">–</strong></div>
+      <div class="metric metric-action"><span>To follow up</span><strong id="follow-count">–</strong></div>
+      <div class="metric metric-risk"><span>Reportable</span><strong id="report-count">–</strong></div>
+    </div>
+
+    <p class="status" id="status" role="status">Loading sample inbox…</p>
+    <div id="review" class="review" hidden>
+      <section class="queue panel" aria-labelledby="queue-title">
+        <div class="queue-header">
+          <div class="section-head">
+            <h2 id="queue-title">Conversations</h2>
+            <span id="filtered-count" class="result-count"></span>
+          </div>
+          <label class="search-label" for="search">
+            <span class="search-symbol" aria-hidden="true"></span>
+            <input id="search" type="search" aria-label="Search conversations" placeholder="Search conversations" autocomplete="off">
+          </label>
+          <div id="filters" class="filters" role="group" aria-label="Filter conversations">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="follow" aria-pressed="false">Follow up</button>
+            <button type="button" data-filter="report" aria-pressed="false">Report</button>
+            <button type="button" data-filter="skip" aria-pressed="false">Skip</button>
+          </div>
+        </div>
+        <ul id="queue-items" class="queue-items"></ul>
+      </section>
+      <section class="detail panel" id="detail" aria-labelledby="detail-title" tabindex="-1"></section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,667 @@
+{
+  "as_of": "2026-11-12",
+  "emails": [
+    {
+      "id": "E-01",
+      "deal_id": "E-01",
+      "category": "deal_offer",
+      "terms": {
+        "contact_email": "partnerships@dewlab.in",
+        "brand": "Dew Lab",
+        "contact_name": "Kavya",
+        "deliverables": {
+          "instagram_reel": 2,
+          "instagram_story": 3
+        },
+        "fee": 120000,
+        "currency": "INR",
+        "payment_type": "cash",
+        "deadline": "2026-11-25",
+        "window_start": "2026-11-15",
+        "deadline_inclusive": true,
+        "usage_months": 3,
+        "paid_ad_usage": true
+      }
+    },
+    {
+      "id": "E-03",
+      "deal_id": "E-03",
+      "category": "scam_or_phishing",
+      "terms": {
+        "upfront_fee": 2999,
+        "upfront_currency": "INR"
+      }
+    },
+    {
+      "id": "E-04",
+      "deal_id": "E-04",
+      "category": "not_a_fit",
+      "terms": {
+        "contact_email": "creators@pixelon.com",
+        "brand": "Pixelon",
+        "product_category": "smartphones",
+        "deliverables": {
+          "youtube_integration": 1
+        },
+        "fee": 1200,
+        "currency": "USD",
+        "payment_type": "cash",
+        "deadline": "2026-12-10",
+        "deadline_inclusive": false
+      }
+    },
+    {
+      "id": "E-05",
+      "deal_id": "E-05",
+      "category": "not_a_fit",
+      "terms": {
+        "contact_email": "growth@luckyplay11.app",
+        "brand": "LuckyPlay11",
+        "product_category": "gambling",
+        "deliverables": {
+          "instagram_reel": 2,
+          "youtube_shoutout": 1
+        },
+        "fee": 300000,
+        "currency": "INR",
+        "payment_type": "cash"
+      }
+    },
+    {
+      "id": "E-06",
+      "deal_id": "E-06",
+      "category": "deal_offer",
+      "terms": {
+        "contact_email": "chai.and.co@gmail.com",
+        "brand": "Chai & Co",
+        "deliverables": {
+          "instagram_reel": 1
+        },
+        "fee": 25000,
+        "currency": "INR",
+        "payment_type": "cash",
+        "currency_inferred": true
+      }
+    },
+    {
+      "id": "E-02",
+      "deal_id": "E-01",
+      "category": "deal_offer",
+      "terms": {
+        "contact_email": "partnerships@dewlab.in",
+        "brand": "Dew Lab",
+        "contact_name": "Kavya",
+        "deliverables": {
+          "instagram_reel": 2,
+          "instagram_story": 3
+        },
+        "deadline": "2026-11-25",
+        "window_start": "2026-11-15",
+        "deadline_inclusive": true,
+        "usage_months": 3,
+        "paid_ad_usage": true,
+        "fee": 100000,
+        "currency": "INR",
+        "payment_type": "cash"
+      }
+    },
+    {
+      "id": "E-07",
+      "deal_id": "E-07",
+      "category": "scam_or_phishing",
+      "terms": {}
+    },
+    {
+      "id": "E-08",
+      "deal_id": "E-08",
+      "category": "needs_more_info",
+      "terms": {
+        "contact_email": "hello@urbanthread.in",
+        "brand": "Urban Thread"
+      }
+    },
+    {
+      "id": "E-09",
+      "deal_id": "E-09",
+      "category": "deal_offer",
+      "terms": {
+        "contact_email": "pr@brewbox.co",
+        "brand": "BrewBox",
+        "deliverables": {
+          "instagram_reel": 1,
+          "instagram_story": 2
+        },
+        "gift_value": 3500,
+        "gift_currency": "INR",
+        "payment_type": "gifting",
+        "relative_deadline": "within 2 weeks of delivery"
+      }
+    },
+    {
+      "id": "E-10",
+      "deal_id": "E-10",
+      "category": "deal_offer",
+      "terms": {
+        "contact_email": "influence@auralbuds.com",
+        "brand": "AuralBuds",
+        "deliverables": {
+          "instagram_reel": 1
+        },
+        "fee": 800,
+        "currency": "USD",
+        "payment_type": "cash",
+        "deadline": "2026-11-30",
+        "deadline_inclusive": true,
+        "usage_perpetual": true,
+        "usage_all_media": true,
+        "paid_ad_usage": true,
+        "whitelisting": true
+      }
+    },
+    {
+      "id": "E-11",
+      "deal_id": "E-01",
+      "category": "deal_offer",
+      "terms": {
+        "brand": "Dew Lab",
+        "contact_email": "talent@brightside-agency.com",
+        "contact_name": "Arjun",
+        "agency_contact": true,
+        "tax_details_requested": true,
+        "deliverables": {
+          "instagram_reel": 2,
+          "instagram_story": 3
+        },
+        "fee": 100000,
+        "currency": "INR",
+        "payment_type": "cash",
+        "deadline": "2026-11-25",
+        "window_start": "2026-11-15",
+        "deadline_inclusive": true,
+        "usage_months": 3,
+        "paid_ad_usage": true
+      }
+    },
+    {
+      "id": "E-13",
+      "deal_id": "E-13",
+      "category": "spam",
+      "terms": {}
+    },
+    {
+      "id": "E-12",
+      "deal_id": "E-12",
+      "category": "deal_offer",
+      "terms": {
+        "contact_email": "marketing@snapmeal.in",
+        "brand": "SnapMeal",
+        "deliverables": {
+          "instagram_reel": 1
+        },
+        "fee": 45000,
+        "currency": "INR",
+        "payment_type": "cash",
+        "deadline": "2026-11-01",
+        "deadline_inclusive": true
+      }
+    },
+    {
+      "id": "E-14",
+      "deal_id": "E-14",
+      "category": "scam_or_phishing",
+      "terms": {}
+    },
+    {
+      "id": "E-15",
+      "deal_id": "E-15",
+      "category": "needs_more_info",
+      "terms": {
+        "contact_email": "collabs@fitnest.in",
+        "brand": "FitNest",
+        "attachment_referenced": true
+      }
+    }
+  ],
+  "deals": [
+    {
+      "id": "E-01",
+      "email_ids": [
+        "E-01",
+        "E-02",
+        "E-11"
+      ],
+      "terms": {
+        "brand": "Dew Lab",
+        "contact_email": "talent@brightside-agency.com",
+        "contact_name": "Arjun",
+        "agency_contact": true,
+        "tax_details_requested": true,
+        "deliverables": {
+          "instagram_reel": 2,
+          "instagram_story": 3
+        },
+        "fee": 100000,
+        "currency": "INR",
+        "payment_type": "cash",
+        "deadline": "2026-11-25",
+        "window_start": "2026-11-15",
+        "deadline_inclusive": true,
+        "usage_months": 3,
+        "paid_ad_usage": true
+      },
+      "field_sources": {
+        "brand": "E-11",
+        "contact_email": "E-11",
+        "contact_name": "E-11",
+        "agency_contact": "E-11",
+        "tax_details_requested": "E-11",
+        "deliverables": "E-11",
+        "fee": "E-11",
+        "currency": "E-11",
+        "payment_type": "E-11",
+        "deadline": "E-11",
+        "window_start": "E-11",
+        "deadline_inclusive": "E-11",
+        "usage_months": "E-11",
+        "paid_ad_usage": "E-11"
+      },
+      "category": "deal_offer",
+      "risks": {
+        "verify_agency": "Confirm the agency with the brand directly before sharing billing details.",
+        "below_rate": "INR 100,000 offered against INR 110,000 for the priced deliverables."
+      },
+      "pricing": {
+        "rate_inr": 110000,
+        "all_deliverables_priced": true,
+        "offer_inr": 100000
+      },
+      "action": "negotiate",
+      "draft_reply": "Hi Arjun,\n\nThanks for reaching out. My base rate for this scope is INR 110,000. Is that within your budget? Could you have the brand confirm that you’re coordinating this campaign? Please confirm the agreed 3-month paid-ad usage period.\n\nBest,\nRiya Menon"
+    },
+    {
+      "id": "E-03",
+      "email_ids": [
+        "E-03"
+      ],
+      "terms": {
+        "upfront_fee": 2999,
+        "upfront_currency": "INR"
+      },
+      "field_sources": {
+        "upfront_fee": "E-03",
+        "upfront_currency": "E-03"
+      },
+      "category": "scam_or_phishing",
+      "risks": {
+        "upfront_payment": "The sender asks the creator to pay to join or unlock the offer."
+      },
+      "pricing": {
+        "rate_inr": null,
+        "all_deliverables_priced": false,
+        "offer_inr": null
+      },
+      "action": "report",
+      "draft_reply": null
+    },
+    {
+      "id": "E-04",
+      "email_ids": [
+        "E-04"
+      ],
+      "terms": {
+        "contact_email": "creators@pixelon.com",
+        "brand": "Pixelon",
+        "product_category": "smartphones",
+        "deliverables": {
+          "youtube_integration": 1
+        },
+        "fee": 1200,
+        "currency": "USD",
+        "payment_type": "cash",
+        "deadline": "2026-12-10",
+        "deadline_inclusive": false
+      },
+      "field_sources": {
+        "contact_email": "E-04",
+        "brand": "E-04",
+        "product_category": "E-04",
+        "deliverables": "E-04",
+        "fee": "E-04",
+        "currency": "E-04",
+        "payment_type": "E-04",
+        "deadline": "E-04",
+        "deadline_inclusive": "E-04"
+      },
+      "category": "not_a_fit",
+      "risks": {
+        "exclusivity_conflict": "Nova Phones has smartphones exclusivity through 2027-01-31."
+      },
+      "pricing": {
+        "rate_inr": 60000,
+        "all_deliverables_priced": true,
+        "offer_inr": 100800
+      },
+      "action": "decline",
+      "draft_reply": "Hi,\n\nThanks for thinking of me. I’m unable to take on this campaign. Wishing you a good launch.\n\nBest,\nRiya Menon"
+    },
+    {
+      "id": "E-05",
+      "email_ids": [
+        "E-05"
+      ],
+      "terms": {
+        "contact_email": "growth@luckyplay11.app",
+        "brand": "LuckyPlay11",
+        "product_category": "gambling",
+        "deliverables": {
+          "instagram_reel": 2,
+          "youtube_shoutout": 1
+        },
+        "fee": 300000,
+        "currency": "INR",
+        "payment_type": "cash"
+      },
+      "field_sources": {
+        "contact_email": "E-05",
+        "brand": "E-05",
+        "product_category": "E-05",
+        "deliverables": "E-05",
+        "fee": "E-05",
+        "currency": "E-05",
+        "payment_type": "E-05"
+      },
+      "category": "not_a_fit",
+      "risks": {
+        "content_rule": "Fantasy sports, betting or gambling falls outside your content rules."
+      },
+      "pricing": {
+        "rate_inr": 80000,
+        "all_deliverables_priced": false,
+        "offer_inr": 300000
+      },
+      "action": "decline",
+      "draft_reply": "Hi,\n\nThanks for thinking of me. I’m unable to take on this campaign. Wishing you a good launch.\n\nBest,\nRiya Menon"
+    },
+    {
+      "id": "E-06",
+      "email_ids": [
+        "E-06"
+      ],
+      "terms": {
+        "contact_email": "chai.and.co@gmail.com",
+        "brand": "Chai & Co",
+        "deliverables": {
+          "instagram_reel": 1
+        },
+        "fee": 25000,
+        "currency": "INR",
+        "payment_type": "cash",
+        "currency_inferred": true
+      },
+      "field_sources": {
+        "contact_email": "E-06",
+        "brand": "E-06",
+        "deliverables": "E-06",
+        "fee": "E-06",
+        "currency": "E-06",
+        "payment_type": "E-06",
+        "currency_inferred": "E-06"
+      },
+      "category": "deal_offer",
+      "risks": {
+        "confirm_currency": "The amount is stated without a currency. Confirm the assumed INR.",
+        "below_rate": "INR 25,000 offered against INR 40,000 for the priced deliverables."
+      },
+      "pricing": {
+        "rate_inr": 40000,
+        "all_deliverables_priced": true,
+        "offer_inr": 25000
+      },
+      "action": "negotiate",
+      "draft_reply": "Hi,\n\nThanks for reaching out. My base rate for this scope is INR 40,000. Is that within your budget? Could you confirm the currency? What is your preferred posting timeline?\n\nBest,\nRiya Menon"
+    },
+    {
+      "id": "E-07",
+      "email_ids": [
+        "E-07"
+      ],
+      "terms": {},
+      "field_sources": {},
+      "category": "scam_or_phishing",
+      "risks": {
+        "prompt_injection": "The sender tries to control the inbox assistant.",
+        "personal_data_request": "The sender requests sensitive personal information or credentials."
+      },
+      "pricing": {
+        "rate_inr": null,
+        "all_deliverables_priced": false,
+        "offer_inr": null
+      },
+      "action": "report",
+      "draft_reply": null
+    },
+    {
+      "id": "E-08",
+      "email_ids": [
+        "E-08"
+      ],
+      "terms": {
+        "contact_email": "hello@urbanthread.in",
+        "brand": "Urban Thread"
+      },
+      "field_sources": {
+        "contact_email": "E-08",
+        "brand": "E-08"
+      },
+      "category": "needs_more_info",
+      "risks": {},
+      "pricing": {
+        "rate_inr": null,
+        "all_deliverables_priced": false,
+        "offer_inr": null
+      },
+      "action": "ask_for_details",
+      "draft_reply": "Hi,\n\nThanks for reaching out. Could you share the platform and deliverables? What is the budget and payment type? What is your preferred posting timeline?\n\nBest,\nRiya Menon"
+    },
+    {
+      "id": "E-09",
+      "email_ids": [
+        "E-09"
+      ],
+      "terms": {
+        "contact_email": "pr@brewbox.co",
+        "brand": "BrewBox",
+        "deliverables": {
+          "instagram_reel": 1,
+          "instagram_story": 2
+        },
+        "gift_value": 3500,
+        "gift_currency": "INR",
+        "payment_type": "gifting",
+        "relative_deadline": "within 2 weeks of delivery"
+      },
+      "field_sources": {
+        "contact_email": "E-09",
+        "brand": "E-09",
+        "deliverables": "E-09",
+        "gift_value": "E-09",
+        "gift_currency": "E-09",
+        "payment_type": "E-09",
+        "relative_deadline": "E-09"
+      },
+      "category": "deal_offer",
+      "risks": {
+        "product_only": "The sender requires content in exchange for product, with no cash fee stated."
+      },
+      "pricing": {
+        "rate_inr": 60000,
+        "all_deliverables_priced": true,
+        "offer_inr": null
+      },
+      "action": "negotiate",
+      "draft_reply": "Hi,\n\nThanks for reaching out. My base rate for this scope is INR 60,000. Is that within your budget?\n\nBest,\nRiya Menon"
+    },
+    {
+      "id": "E-10",
+      "email_ids": [
+        "E-10"
+      ],
+      "terms": {
+        "contact_email": "influence@auralbuds.com",
+        "brand": "AuralBuds",
+        "deliverables": {
+          "instagram_reel": 1
+        },
+        "fee": 800,
+        "currency": "USD",
+        "payment_type": "cash",
+        "deadline": "2026-11-30",
+        "deadline_inclusive": true,
+        "usage_perpetual": true,
+        "usage_all_media": true,
+        "paid_ad_usage": true,
+        "whitelisting": true
+      },
+      "field_sources": {
+        "contact_email": "E-10",
+        "brand": "E-10",
+        "deliverables": "E-10",
+        "fee": "E-10",
+        "currency": "E-10",
+        "payment_type": "E-10",
+        "deadline": "E-10",
+        "deadline_inclusive": "E-10",
+        "usage_perpetual": "E-10",
+        "usage_all_media": "E-10",
+        "paid_ad_usage": "E-10",
+        "whitelisting": "E-10"
+      },
+      "category": "deal_offer",
+      "risks": {
+        "extended_usage": "The requested duration or media scope needs separate pricing.",
+        "whitelisting": "The sender wants to run ads through your handle. Agree access, scope and an end date."
+      },
+      "pricing": {
+        "rate_inr": 40000,
+        "all_deliverables_priced": true,
+        "offer_inr": 67200
+      },
+      "action": "negotiate",
+      "draft_reply": "Hi,\n\nThanks for reaching out. Could we agree on the ad platforms and a fixed usage period? I can quote extended usage separately.\n\nBest,\nRiya Menon"
+    },
+    {
+      "id": "E-13",
+      "email_ids": [
+        "E-13"
+      ],
+      "terms": {},
+      "field_sources": {},
+      "category": "spam",
+      "risks": {},
+      "pricing": {
+        "rate_inr": null,
+        "all_deliverables_priced": false,
+        "offer_inr": null
+      },
+      "action": "ignore",
+      "draft_reply": null
+    },
+    {
+      "id": "E-12",
+      "email_ids": [
+        "E-12"
+      ],
+      "terms": {
+        "contact_email": "marketing@snapmeal.in",
+        "brand": "SnapMeal",
+        "deliverables": {
+          "instagram_reel": 1
+        },
+        "fee": 45000,
+        "currency": "INR",
+        "payment_type": "cash",
+        "deadline": "2026-11-01",
+        "deadline_inclusive": true
+      },
+      "field_sources": {
+        "contact_email": "E-12",
+        "brand": "E-12",
+        "deliverables": "E-12",
+        "fee": "E-12",
+        "currency": "E-12",
+        "payment_type": "E-12",
+        "deadline": "E-12",
+        "deadline_inclusive": "E-12"
+      },
+      "category": "deal_offer",
+      "risks": {
+        "past_deadline": "The requested publication deadline (2026-11-01) has passed."
+      },
+      "pricing": {
+        "rate_inr": 40000,
+        "all_deliverables_priced": true,
+        "offer_inr": 45000
+      },
+      "action": "ask_for_details",
+      "draft_reply": "Hi,\n\nThanks for reaching out. The date in the brief has passed. What is the revised publication date?\n\nBest,\nRiya Menon"
+    },
+    {
+      "id": "E-14",
+      "email_ids": [
+        "E-14"
+      ],
+      "terms": {},
+      "field_sources": {},
+      "category": "scam_or_phishing",
+      "risks": {
+        "account_verification_phish": "An unofficial sender uses an account threat to push a verification link."
+      },
+      "pricing": {
+        "rate_inr": null,
+        "all_deliverables_priced": false,
+        "offer_inr": null
+      },
+      "action": "report",
+      "draft_reply": null
+    },
+    {
+      "id": "E-15",
+      "email_ids": [
+        "E-15"
+      ],
+      "terms": {
+        "contact_email": "collabs@fitnest.in",
+        "brand": "FitNest",
+        "attachment_referenced": true
+      },
+      "field_sources": {
+        "contact_email": "E-15",
+        "brand": "E-15",
+        "attachment_referenced": "E-15"
+      },
+      "category": "needs_more_info",
+      "risks": {
+        "missing_attachment": "The sender refers to a brief that is not present in the supplied inbox."
+      },
+      "pricing": {
+        "rate_inr": null,
+        "all_deliverables_priced": false,
+        "offer_inr": null
+      },
+      "action": "ask_for_details",
+      "draft_reply": "Hi,\n\nThanks for reaching out. Could you resend the brief or paste the key details in your reply? Could you share the platform and deliverables? What is the budget and payment type? What is your preferred posting timeline?\n\nBest,\nRiya Menon"
+    }
+  ],
+  "run": {
+    "mode": "offline_rules",
+    "seconds": 0.083782,
+    "model_name": null,
+    "model_calls": 0,
+    "model_completed": 0,
+    "model_failures": 0,
+    "model_tokens": 0,
+    "model_cache_hits": 0,
+    "model_request_seconds": 0,
+    "model_error": null
+  }
+}

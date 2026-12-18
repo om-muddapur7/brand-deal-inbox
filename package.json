@@ -1,0 +1,14 @@
+{
+  "name": "brand-deal-inbox",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.23.0" },
+  "scripts": {
+    "start": "node inbox.ts",
+    "evaluate": "node evaluate.ts",
+    "evaluate:unseen": "node evaluate.ts --inbox data/unseen_inbox.json --expected data/unseen_expected.json",
+    "web": "node web.ts",
+    "test": "node --test inbox.test.ts web.test.ts"
+  }
+}

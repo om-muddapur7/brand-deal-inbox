@@ -1,0 +1,48 @@
+{
+  "scores": {
+    "categories": [
+      15,
+      15
+    ],
+    "key_fields": [
+      72,
+      72
+    ],
+    "deal_groups": [
+      13,
+      13
+    ],
+    "next_steps": [
+      13,
+      13
+    ],
+    "risk_sets": [
+      12,
+      13
+    ]
+  },
+  "differences": [
+    {
+      "item": "E-06.risks",
+      "expected": [
+        "below_rate"
+      ],
+      "actual": [
+        "below_rate",
+        "confirm_currency"
+      ]
+    }
+  ],
+  "run": {
+    "mode": "offline_rules",
+    "seconds": 0.183807,
+    "model_name": null,
+    "model_calls": 0,
+    "model_completed": 0,
+    "model_failures": 0,
+    "model_tokens": 0,
+    "model_cache_hits": 0,
+    "model_request_seconds": 0,
+    "model_error": null
+  }
+}
