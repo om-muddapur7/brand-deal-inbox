@@ -65,6 +65,7 @@ async function main() {
   }
   const stats = result.run;
   console.log(`${stats.mode} | ${(stats.seconds * 1000).toFixed(1)} ms | model calls: ${stats.model_calls} | completed: ${stats.model_completed} | failures: ${stats.model_failures}`);
+  if (stats.model_calls) console.log(`Transport attempts: ${stats.model_transport_attempts} | retries: ${stats.model_retries} | tokens: ${stats.model_tokens}`);
   if (stats.model_error) console.log(stats.model_error);
   if (values.json) await writeJson(values.json, result);
 }

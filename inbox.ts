@@ -180,6 +180,8 @@ export async function run(options: InputOptions) {
       model_tokens: model?.tokens ?? 0,
       model_cache_hits: model?.cacheHits ?? 0,
       model_request_seconds: Number(((model?.requestMs ?? 0) / 1000).toFixed(6)),
+      model_transport_attempts: model?.transportAttempts ?? 0,
+      model_retries: model?.retries ?? 0,
       model_error: model?.lastError ?? null,
     },
   };

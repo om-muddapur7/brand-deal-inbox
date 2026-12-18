@@ -1,4 +1,5 @@
 import { extract } from './extract.ts';
+import { setTimeout as delay } from 'node:timers/promises';
 import type { Email, Terms } from './types.ts';
 
 const fields = ['brand', 'product', 'scope_text', 'fee_text', 'schedule_text', 'rights_text', 'scope_kind', 'scope_count'] as const;
@@ -63,8 +64,12 @@ const requestLocal: Transport = (payload, timeout) =>
   requestJson('http://127.0.0.1:11434/api/generate', payload, timeout);
 
 // Gemini uses the same extraction contract through its GenerateContent REST endpoint.
-export function geminiTransport(apiKey: string, request = requestJson): Transport {
+export function geminiTransport(apiKey: string, request = requestJson, minimumIntervalMs = 4500): Transport {
+  let lastRequestAt = 0;
   return async (payload, timeout) => {
+    const remaining = minimumIntervalMs - (performance.now() - lastRequestAt);
+    if (lastRequestAt && remaining > 0) await delay(remaining);
+    lastRequestAt = performance.now();
     const response = await request('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(payload.model) + ':generateContent', {
       systemInstruction: { parts: [{ text: payload.system }] },
       contents: [{ role: 'user', parts: [{ text: payload.prompt }] }],
@@ -100,6 +105,8 @@ export class GroundedModel implements Extractor {
   tokens = 0;
   cacheHits = 0;
   requestMs = 0;
+  transportAttempts = 0;
+  retries = 0;
   lastError: string | null = null;
 
   constructor(model: string, timeoutMs: number, transport: Transport = requestLocal) {
@@ -119,7 +126,7 @@ export class GroundedModel implements Extractor {
       this.calls += 1;
       const started = performance.now();
       try {
-        const result = await this.transport({
+        const payload = {
           model: this.model,
           stream: false,
           format: schema,
@@ -130,7 +137,20 @@ export class GroundedModel implements Extractor {
             + ', and scope_count a string containing the explicit count or "1" for a singular item. Include the exact scope_text evidence. '
             + 'Return null for unknown or multiple scope kinds, and for other missing terms. Do not recommend actions. Schema: ' + JSON.stringify(schema),
           prompt: key,
-        }, this.timeoutMs);
+        };
+        let result: unknown;
+        for (let attempt = 0; attempt < 3; attempt += 1) {
+          this.transportAttempts += 1;
+          try {
+            result = await this.transport(payload, this.timeoutMs);
+            break;
+          } catch (error) {
+            const message = error instanceof Error ? error.message : '';
+            if (attempt === 2 || !/^Model returned HTTP (502|503|504)$/.test(message)) throw error;
+            this.retries += 1;
+            await delay(1000 * (attempt + 1));
+          }
+        }
         if (!isRecord(result) || typeof result.response !== 'string') throw new Error('Missing model response');
         const parsed: unknown = JSON.parse(result.response);
         if (!isRecord(parsed) || Object.keys(parsed).length !== fields.length

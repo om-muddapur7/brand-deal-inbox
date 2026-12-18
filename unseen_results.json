@@ -69,7 +69,7 @@
   ],
   "run": {
     "mode": "offline_rules",
-    "seconds": 0.082764,
+    "seconds": 0.077689,
     "model_name": null,
     "model_calls": 0,
     "model_completed": 0,
@@ -77,6 +77,8 @@
     "model_tokens": 0,
     "model_cache_hits": 0,
     "model_request_seconds": 0,
+    "model_transport_attempts": 0,
+    "model_retries": 0,
     "model_error": null
   }
 }

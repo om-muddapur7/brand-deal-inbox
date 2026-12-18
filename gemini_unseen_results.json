@@ -1,0 +1,79 @@
+{
+  "scores": {
+    "categories": [
+      9,
+      10
+    ],
+    "key_fields": [
+      44,
+      46
+    ],
+    "deal_groups": [
+      10,
+      10
+    ],
+    "next_steps": [
+      8,
+      10
+    ],
+    "risk_sets": [
+      8,
+      10
+    ]
+  },
+  "differences": [
+    {
+      "item": "U-10.category",
+      "expected": "deal_offer",
+      "actual": "needs_more_info"
+    },
+    {
+      "item": "U-10.fee",
+      "expected": 190000,
+      "actual": null
+    },
+    {
+      "item": "U-10.currency",
+      "expected": "INR",
+      "actual": null
+    },
+    {
+      "item": "U-08.action",
+      "expected": "accept",
+      "actual": "ask_for_details"
+    },
+    {
+      "item": "U-08.risks",
+      "expected": [],
+      "actual": [
+        "model_scope_review"
+      ]
+    },
+    {
+      "item": "U-10.action",
+      "expected": "accept",
+      "actual": "ask_for_details"
+    },
+    {
+      "item": "U-10.risks",
+      "expected": [],
+      "actual": [
+        "model_scope_review"
+      ]
+    }
+  ],
+  "run": {
+    "mode": "gemini+rules",
+    "seconds": 37.088567,
+    "model_name": "gemini-3.5-flash-lite",
+    "model_calls": 8,
+    "model_completed": 8,
+    "model_failures": 0,
+    "model_tokens": 3024,
+    "model_cache_hits": 0,
+    "model_request_seconds": 37.009902,
+    "model_transport_attempts": 9,
+    "model_retries": 1,
+    "model_error": null
+  }
+}

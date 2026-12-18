@@ -1,0 +1,50 @@
+{
+  "scores": {
+    "categories": [
+      15,
+      15
+    ],
+    "key_fields": [
+      72,
+      72
+    ],
+    "deal_groups": [
+      13,
+      13
+    ],
+    "next_steps": [
+      13,
+      13
+    ],
+    "risk_sets": [
+      12,
+      13
+    ]
+  },
+  "differences": [
+    {
+      "item": "E-06.risks",
+      "expected": [
+        "below_rate"
+      ],
+      "actual": [
+        "below_rate",
+        "confirm_currency"
+      ]
+    }
+  ],
+  "run": {
+    "mode": "gemini+rules",
+    "seconds": 50.968747,
+    "model_name": "gemini-3.5-flash-lite",
+    "model_calls": 11,
+    "model_completed": 11,
+    "model_failures": 0,
+    "model_tokens": 4469,
+    "model_cache_hits": 0,
+    "model_request_seconds": 50.896178,
+    "model_transport_attempts": 12,
+    "model_retries": 1,
+    "model_error": null
+  }
+}

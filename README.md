@@ -31,7 +31,7 @@ npm run evaluate:unseen -- --gemini-model gemini-3.5-flash-lite --json gemini_un
 npm start -- --gemini-model gemini-3.5-flash-lite
 ```
 
-The run logs completed calls, failures, total model request time and tokens. The default web dashboard processes inputs offline. No cloud key is required for the reviewer to reproduce the offline scores.
+The run logs logical calls, completed calls, transport attempts, failures, total model request time and tokens. Requests are paced at least 4.5 seconds apart and temporary 502/503/504 responses get at most two retries. The default web dashboard processes inputs offline. No cloud key is required for the reviewer to reproduce the offline scores.
 
 ### Optional local model (Ollama)
 
@@ -58,13 +58,13 @@ The model is useful for locating spans in less regular prose and proposing a nor
 
 [The expected answers](data/expected.json) cover E-01 through E-15, with a category and key fields for every email, plus expected groups, actions, and risk codes. `npm run evaluate` runs the CLI engine on the supplied inbox and compares its output with those annotations. It prints the score for each metric and lists every discrepancy. To save the result, run `npm run evaluate -- --json evaluation_results.json`. The [recorded offline run](evaluation_results.json) includes the scores, differences, and model call count.
 
-| Metric | Original fixture | Novel examples before changes | Novel examples after changes |
-| --- | ---: | ---: | ---: |
-| Email category | 15 / 15 | 4 / 10 | 8 / 10 |
-| Annotated field values | 72 / 72 | 33 / 46 | 42 / 46 |
-| Exact conversation groups | 13 / 13 | 10 / 10 | 10 / 10 |
-| Recommended actions | 13 / 13 | 4 / 10 | 8 / 10 |
-| Exact risk flag sets | 12 / 13 | 8 / 10 | 10 / 10 |
+| Metric | Original fixture offline | Original fixture Gemini | Novel baseline offline | Novel revised offline | Novel revised Gemini |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Email category | 15 / 15 | 15 / 15 | 4 / 10 | 8 / 10 | 9 / 10 |
+| Annotated field values | 72 / 72 | 72 / 72 | 33 / 46 | 42 / 46 | 44 / 46 |
+| Exact conversation groups | 13 / 13 | 13 / 13 | 10 / 10 | 10 / 10 | 10 / 10 |
+| Recommended actions | 13 / 13 | 13 / 13 | 4 / 10 | 8 / 10 | 8 / 10 |
+| Exact risk flag sets | 12 / 13 | 12 / 13 | 8 / 10 | 10 / 10 | 8 / 10 |
 
 **Measured difference.** E-06 (Chai & Co) has an extra `confirm_currency` flag. The annotation calls out the below-rate offer. The email says `25k` without naming the currency, so the tool assumes INR for the comparison and asks the creator to confirm it before using the quote.
 
@@ -76,17 +76,19 @@ The model is useful for locating spans in less regular prose and proposing a nor
 | E-09, E-10 | Treats BrewBox as product-only barter and flags AuralBuds' perpetual rights and whitelisting for negotiation. |
 | E-12, E-15 | Asks for a new publication date on the expired offer and a copy of the missing brief. |
 
-I compared E-01–E-15 with the frozen annotations. E-06 is a real offer despite its low fee. E-09 is a barter offer because the task explicitly includes gifting. E-12 is a paid offer whose expired publication date requires clarification; the category describes the offer and the action expresses whether it is actionable.
+A review compared E-01–E-15 with the frozen annotations. E-06 is a real offer despite its low fee. E-09 is a barter offer because the task explicitly includes gifting. E-12 is a paid offer whose expired publication date requires clarification; the category describes the offer and the action expresses whether it is actionable.
 
 The original 15 examples informed the fallback rules. I added [10 novel synthetic emails](data/unseen_inbox.json), including the four reported review cases, and wrote [their targets](data/unseen_expected.json) before the fixes. [The initial run](unseen_baseline.json) records the original misses, and [the rerun](unseen_results.json) records the improvement after widening the cash and phishing patterns. U-08 still misses the native-mid-roll deliverable, and U-10 misses the fee and dedicated-video scope in an entire sponsored YouTube episode. Both produce clarification drafts. The rerun is a regression evaluation after tuning on four of these examples, so neither it nor the original fixture establishes generalization accuracy.
 
-The Gemini adapter was exercised against a simulated REST response, and the Ollama adapter was exercised with a simulated response and an unavailable-server run. No live model result is included yet. A local runtime was unavailable, and Gemini requires a free-tier key and network access. The evaluator reports actual model completion counts separately from the offline scores, including when inference falls back.
+**Live model evaluation.** Both runs used Gemini 3.5 Flash-Lite with the actual supplied synthetic messages, skipping suspicious emails and newsletters. The [fixture run](gemini_fixture_results.json) completed 11/11 eligible calls, with one temporary 503 recovered by retry. The [novel set run](gemini_unseen_results.json) completed 8/8 eligible calls, also recovering one temporary service error. An [earlier partial fixture run](gemini_fixture_partial.json) completed six calls before a 503 triggered fallback. The final runs include the actual model completion counts, token usage and timing.
+
+Gemini identifies both the native mid-roll in U-08 and the sponsored episode in U-10. U-08 becomes a deal offer, and the model adds `model_scope_review` to both so the creator confirms the inferred scope. This intentionally differs from the expected direct-accept action and the empty risk sets. U-10 still misses the cash fee because its fee fragment lacks the phrasing required by the deterministic money parser. The model improved two field values and one category, with no final failures in either live run. The Ollama adapter received a simulated response and an unavailable-server test; live Ollama inference was not measured.
 
 ## Cost and throughput
 
-The recorded offline run was approximately 184 ms total for 15 emails, or about 12 ms per email including input parsing. Five warmed runs on a synthetic 1,000-email batch made from copies of the fixture took 262–337 ms in memory in the earlier revision, with a median of 290 ms. The larger measurement excludes file I/O, startup and model inference. Offline mode has zero model fees. The timing measures this synthetic workload only. Longer emails or inboxes with more distinct threads change the work, and indexing threads and brands would reduce repeated scans in larger batches.
+The recorded offline run was approximately 68 ms total for 15 emails, or about 4.5 ms per email including input parsing. Five warmed runs on a synthetic 1,000-email batch made from copies of the fixture took 88–122 ms in memory, with a median of 120 ms. The larger measurement excludes file I/O, startup and model inference. Offline mode has zero model fees. The timing measures this synthetic workload only. Longer emails or inboxes with more distinct threads change the work, and indexing threads and brands would reduce repeated scans in larger batches.
 
-Local inference uses compute with no per-request API bill. The current model-enabled path attempts one request per eligible distinct subject and body, so 1,000 emails/day could require up to 1,000 requests/day. At an illustrative 1–5 seconds per request this is 17–83 minutes of serial inference per day; live latency remains unmeasured. Gemini 3.5 Flash-Lite has free input and output tokens for eligible projects within their quotas. At the listed paid standard prices of $0.30 per million input tokens and $2.50 per million output tokens, an illustrative email using 500 input and 150 output tokens would cost about $0.000525, or $0.53 for 1,000 emails. This is a hypothetical estimate, not a bill or measurement. Free quota may be below 1,000 requests/day; the current run falls back after a failed provider request. For sustained workloads I would invoke AI only on unresolved terms, persist the extraction cache, pace requests against project quotas and measure live latency.
+The live Gemini fixture run took 51.0 seconds for 15 emails (3.4 s per email, 4.6 s per eligible model call), with 4,469 tokens. The novel run took 37.1 seconds for 10 emails (3.7 s per email, 4.6 s per eligible call), with 3,024 tokens. These end-to-end numbers include deliberate request pacing and retries, rather than measuring pure inference latency. At 1,000 eligible emails/day and the observed 4.6 s per call, serial processing would take approximately 77 minutes. The [Gemini pricing table](https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite) lists free input and output tokens for eligible projects within quota and paid standard rates of $0.30 per million input tokens and $2.50 per million output tokens. An illustrative email using 500 input and 150 output tokens would cost about $0.000525, or $0.53 for 1,000 emails, at those paid rates. The actual runs used the assignment key; no billing change was made. Free quota may be below 1,000 requests/day. For sustained workloads I would invoke AI only on unresolved terms, persist the extraction cache, pace requests against project quotas and record cost and latency.
 
 ## Another week
 
@@ -96,4 +98,4 @@ Local inference uses compute with no per-request API bill. The current model-ena
 
 ## AI coding tools
 
-Om provided the assignment, selected TypeScript for the submission, requested a small web dashboard with CLI support, identified the broken downloads, and supplied a review with four specific failure cases. OpenAI Codex assisted with the initial implementation and annotation draft, converted the Python prototype to TypeScript, built the UI, and repaired exports. In response to the second review, Codex compared all 15 email annotations against the original inputs, added the separate synthetic regression set and recorded its baseline, revised extraction rules, added Gemini integration, and tested the CLI, web endpoints and simulated provider replies. The evaluator generates the recorded scores from the expected JSON and the actual output. Om's supplied review independently reported that the original npm commands ran successfully. The judgment calls and limitations are documented above.
+Om provided the assignment, selected TypeScript for the submission, requested a small web dashboard with CLI support, identified the broken downloads, and supplied a review with four specific failure cases. OpenAI Codex assisted with the initial implementation and annotation draft, converted the Python prototype to TypeScript, built the UI, and repaired exports. In response to the second review, Codex compared all 15 email annotations against the original inputs, added the separate synthetic regression set and recorded its baseline, revised extraction rules, integrated Gemini, and tested the CLI, web endpoints, simulated provider replies and actual Gemini calls. Om supplied a Gemini credential, which Codex saved locally in the ignored environment file. The evaluator generates the recorded scores from the expected JSON and actual output. Om's supplied review independently reported that the original npm commands ran successfully. The judgment calls and limitations are documented above.
