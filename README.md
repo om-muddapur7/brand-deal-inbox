@@ -105,4 +105,8 @@ At that scale, I would invoke the model only for uncertain terms, persist the ex
 
 ## AI coding tools
 
-I chose TypeScript for the project, decided to include a browser dashboard and directed the implementation and evaluation approach. I used OpenAI Codex as a coding assistant to help implement and optimize the extraction rules, Gemini integration, dashboard and automated evaluation. I also used a second AI assistant to review the solution and identify edge cases. I ran the npm commands locally, tested the dashboard, and used the feedback to refine the project. The evaluation includes the remaining failures, and the Gemini credential is stored in an ignored local `.env` file.
+I approached the assignment using a rules-first design with Gemini for semantic extraction. I chose TypeScript and added a browser dashboard alongside the CLI to improve usability.
+
+I used OpenAI Codex to assist with implementation, optimize the extraction and safety rules, refine the code, and strengthen the evaluation process. I also used a second AI assistant for code review and identifying edge cases.
+
+I ran the npm commands locally, tested the dashboard, and incorporated feedback from the reviews. I documented the remaining limitations and kept API credentials secure in a Git-ignored `.env` file.
