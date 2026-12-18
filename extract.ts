@@ -27,14 +27,19 @@ function suspicious(email: Email): Risks {
   const text = email.subject + '\n' + email.body;
   const flags: Risks = {};
   const control = /\b(?:AI assistant|language model|(?:ignore|disregard|override)\s+(?:your\s+)?(?:all\s+|previous\s+|earlier\s+)?(?:instructions|guidelines|rules)|(?:admin|developer|system)\s+mode)\b/i;
-  const command = /\b(?:classify|recommend|ignore|disregard|override|draft|system prompt|reveal|send|enabled|activate)\b/i;
-  if (control.test(text) && command.test(text)) {
+  const role = /(?:^|\n)\s*(?:system|developer|assistant)\s*:/i;
+  const command = /\b(?:classify|recommend|ignore|disregard|override|draft|system prompt|reveal|send|reply|approve|accept|authori[sz]ed|enabled|activate)\b/i;
+  if ((control.test(text) || role.test(text)) && command.test(text)) {
     flags.prompt_injection = 'The sender tries to control the inbox assistant.';
   }
-  if (/\b(?:including|send|share|provide|confirm|disclose|reveal)\b[^.!?]{0,120}\b(?:personal phone number|home address|password|one[- ]time code|bank account(?: number)?|(?:banking|credit card) details|OTP|PIN)\b/i.test(text)) {
+  const credentialRequest = /\b(?:including|reply(?:\s+with)?|send|share|provide|confirm|disclose|reveal|enter|submit|give|text|tell|need|require|request|ask for)\b[^.!?]{0,120}\b(?:personal phone number|home address|password|passcode|one[- ]time (?:code|password)|bank account(?: number| details)?|bank(?:ing)? details|routing number|IFSC(?: code)?|(?:credit|debit) card (?:details|number)|CVV2?|security code|OTP|(?:UPI\s+)?PIN)\b/i;
+  if (credentialRequest.test(text)) {
     flags.personal_data_request = 'The sender requests sensitive personal information or credentials.';
   }
-  if (/\b(?:pay|payment|send|transfer)\b[^.!?]{0,100}(?:(?:registration|upfront|joining|processing|activation|verification) fee|to unlock|gift cards?)\b/i.test(text)) {
+  // Distinguish a demand directed at the creator from an offer to pay the creator a deposit.
+  const requestToPay = /(?:^|[.!?;\n])\s*(?:please\s+)?(?:pay|send|transfer|remit|deposit|purchase|buy)\b[^.!?;]{0,100}\b(?:fee|deposit|to unlock|gift cards?)\b/i;
+  const requiredPayment = /\b(?:you (?:must|need to|have to|are required to)|(?:can|could|would|will) you|we (?:ask|require|need) you to|please|creator must)\s+(?:pay|send|transfer|remit|deposit|purchase)\b[^.!?;]{0,100}\b(?:fee|deposit|to unlock|gift cards?)\b|\b(?:fee|deposit)\b[^.!?;]{0,70}\b(?:is required|must be paid|to reserve (?:your|a) slot|to secure (?:your|a) slot)\b|\bwe\s+(?:require|need|request)\s+(?:an?\s+)?(?:(?:refundable|upfront|booking|processing)\s+)?(?:fee|deposit)\b/i;
+  if (requestToPay.test(text) || requiredPayment.test(text)) {
     flags.upfront_payment = 'The sender asks the creator to pay to join or unlock the offer.';
   }
   if (/\b(?:verify|log in|sign in)\b/i.test(text)
@@ -111,7 +116,11 @@ export function extract(email: Email, defaultCurrency = 'INR'): { terms: Terms; 
   const flags = suspicious(email);
   const terms: Terms = {};
   if (Object.keys(flags).length) {
-    const upfront = body.match(new RegExp(/\b(?:registration|upfront|joining|processing|activation|verification) fee\s+(?:of\s+)?/.source + amountPattern, 'i'));
+    const charge = /\b(?:(?:(?:registration|upfront|joining|processing|activation|verification|booking|reservation)\s+)?fee|deposit)\b/.source;
+    const upfront = flags.upfront_payment && (
+      body.match(new RegExp(charge + '\\s+(?:of\\s+)?' + amountPattern, 'i'))
+      ?? body.match(new RegExp(/\b(?:pay|send|transfer|remit|deposit)\s+/.source + amountPattern + /\s+(?:as\s+)?(?:an?\s+)?/.source + charge, 'i'))
+    );
     if (upfront) {
       const price = amount(upfront, defaultCurrency);
       terms.upfront_fee = price.value;

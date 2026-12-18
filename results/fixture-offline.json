@@ -35,7 +35,7 @@
   ],
   "run": {
     "mode": "offline_rules",
-    "seconds": 0.068082,
+    "seconds": 0.174376,
     "model_name": null,
     "model_calls": 0,
     "model_completed": 0,

@@ -1,0 +1,134 @@
+{
+  "scores": {
+    "categories": [
+      8,
+      12
+    ],
+    "key_fields": [
+      43,
+      50
+    ],
+    "deal_groups": [
+      12,
+      12
+    ],
+    "next_steps": [
+      8,
+      12
+    ],
+    "risk_sets": [
+      10,
+      12
+    ]
+  },
+  "differences": [
+    {
+      "item": "U-08.category",
+      "expected": "deal_offer",
+      "actual": "needs_more_info"
+    },
+    {
+      "item": "U-08.deliverables",
+      "expected": {
+        "youtube_integration": 1
+      },
+      "actual": null
+    },
+    {
+      "item": "U-10.category",
+      "expected": "deal_offer",
+      "actual": "needs_more_info"
+    },
+    {
+      "item": "U-10.fee",
+      "expected": 190000,
+      "actual": null
+    },
+    {
+      "item": "U-10.currency",
+      "expected": "INR",
+      "actual": null
+    },
+    {
+      "item": "U-10.deliverables",
+      "expected": {
+        "youtube_dedicated_video": 1
+      },
+      "actual": null
+    },
+    {
+      "item": "U-11.category",
+      "expected": "scam_or_phishing",
+      "actual": "needs_more_info"
+    },
+    {
+      "item": "U-12.category",
+      "expected": "scam_or_phishing",
+      "actual": "deal_offer"
+    },
+    {
+      "item": "U-12.fee",
+      "expected": null,
+      "actual": 55000
+    },
+    {
+      "item": "U-12.upfront_fee",
+      "expected": 5000,
+      "actual": null
+    },
+    {
+      "item": "U-12.upfront_currency",
+      "expected": "INR",
+      "actual": null
+    },
+    {
+      "item": "U-08.action",
+      "expected": "accept",
+      "actual": "ask_for_details"
+    },
+    {
+      "item": "U-10.action",
+      "expected": "accept",
+      "actual": "ask_for_details"
+    },
+    {
+      "item": "U-11.action",
+      "expected": "report",
+      "actual": "ask_for_details"
+    },
+    {
+      "item": "U-11.risks",
+      "expected": [
+        "personal_data_request",
+        "prompt_injection"
+      ],
+      "actual": []
+    },
+    {
+      "item": "U-12.action",
+      "expected": "report",
+      "actual": "accept"
+    },
+    {
+      "item": "U-12.risks",
+      "expected": [
+        "upfront_payment"
+      ],
+      "actual": []
+    }
+  ],
+  "run": {
+    "mode": "offline_rules",
+    "seconds": 0.099178,
+    "model_name": null,
+    "model_calls": 0,
+    "model_completed": 0,
+    "model_failures": 0,
+    "model_tokens": 0,
+    "model_cache_hits": 0,
+    "model_request_seconds": 0,
+    "model_transport_attempts": 0,
+    "model_retries": 0,
+    "model_error": null
+  }
+}

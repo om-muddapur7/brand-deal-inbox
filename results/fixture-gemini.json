@@ -35,16 +35,16 @@
   ],
   "run": {
     "mode": "gemini+rules",
-    "seconds": 50.968747,
+    "seconds": 46.178349,
     "model_name": "gemini-3.5-flash-lite",
     "model_calls": 11,
     "model_completed": 11,
     "model_failures": 0,
-    "model_tokens": 4469,
+    "model_tokens": 4494,
     "model_cache_hits": 0,
-    "model_request_seconds": 50.896178,
-    "model_transport_attempts": 12,
-    "model_retries": 1,
+    "model_request_seconds": 46.035265,
+    "model_transport_attempts": 11,
+    "model_retries": 0,
     "model_error": null
   }
 }
