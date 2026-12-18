@@ -1,75 +1,108 @@
 # Brand Deal Inbox Assistant
 
-A TypeScript CLI and optional local dashboard for triaging creator partnership emails. It groups conversations, extracts the latest terms, checks creator policies and prepares reviewable reply drafts. The sample has 15 emails and 13 deals.
+A TypeScript tool for creators who need to sort brand-deal emails, understand offers, spot risky terms and decide what to do next. The CLI groups the 15 supplied emails into 13 conversations and produces structured deal details, risk reasons, suggested actions, reply drafts and a daily summary. A local web dashboard uses the same offline engine.
 
-## Run locally
+## Run from a fresh clone
 
-Tested on Node.js 22.23.0 and 24.15.0. From a fresh clone, no dependency installation is required.
+Tested on Node.js 22.23.0 and 24.15.0. No dependencies or API keys are needed for the default workflow.
 
 ```sh
+git clone https://github.com/om-muddapur7/brand-deal-inbox.git
+cd brand-deal-inbox
 npm start
 npm run evaluate
-npm run evaluate:unseen
 npm test
 ```
 
-Open the committed [example summary](sample_output/summary.md) and [report](sample_output/report.json), or run the CLI to regenerate `run/summary.md` and `run/report.json`. For other inputs, use `npm start -- --profile PATH --inbox PATH --out DIR`.
+- `run/report.json` contains each email's category and each deal's latest terms, source email IDs, risk reasons, action and draft.
+- `run/summary.md` is a plain-language inbox summary ranked by follow-up urgency.
+- [Sample report](sample_output/report.json) and [sample summary](sample_output/summary.md) are committed for inspection without running the program.
 
-Run `npm run web` and open [http://127.0.0.1:4173](http://127.0.0.1:4173) for the dashboard. Search or filter conversations, review terms and drafts, load JSON files, or download the results. The dashboard uses the same offline engine.
+The input files are `data/inbox.json` and `data/creator_profile.json`. For other inputs, run `npm start -- --profile PATH --inbox PATH --out DIR`.
 
-### Optional model
-
-Create an eligible free-tier key at [Google AI Studio](https://aistudio.google.com/apikey). Put `GEMINI_API_KEY=...` in a local `.env` using `.env.example`. It is ignored by Git. Run:
+### Optional dashboard
 
 ```sh
-npm run evaluate -- --gemini-model gemini-3.5-flash-lite --json results/fixture-gemini.json
-npm run evaluate:unseen -- --gemini-model gemini-3.5-flash-lite --json results/unseen-12-gemini.json
-npm start -- --gemini-model gemini-3.5-flash-lite
+npm run web
 ```
 
-Cloud inference explicitly sends only eligible email subjects and bodies to Google. Use the fictional test data for free-tier experiments because [Google may use free-tier inputs to improve its products](https://aistudio.google.com/docs/pricing). Alternatively, with Ollama installed locally, run `ollama pull qwen2.5:3b` and `npm start -- --ollama-model qwen2.5:3b`. The default path needs no model or credentials.
+Open [http://127.0.0.1:4173](http://127.0.0.1:4173). The dashboard supports searching, filtering, uploading inbox or profile JSON, reviewing drafts and downloading results.
 
-## Design
+### Optional AI mode
 
-- **Extract:** Rules parse common fee, deliverable, date and usage language. Optional Gemini or Ollama locates source spans and proposes a supported deliverable type for less familiar wording. Code checks exact evidence, type and quantity, preserves existing parsed fields, and marks model-inferred scope for creator confirmation.
-- **Group:** Process emails chronologically. Join same-sender threads and link an agency's explicit reference to one matching previous deal. Updated fields replace old values, and each field records its source email.
-- **Decide:** Deterministic code owns categories, FX conversion, base-rate arithmetic, exclusivity dates, usage flags and actions. Suspicious role overrides, credential requests, creator-paid deposits and phishing requests are quarantined before model inference, with no reply draft. This is conservative pattern-based screening and can miss novel attacks.
-- **Reply:** Templates use the extracted contact's name, when available, and the creator's signature from their profile. Code provides amounts and negotiation questions. The model has no sending or other actions, and drafts require human review.
+Copy `.env.example` to a local `.env` file and set `GEMINI_API_KEY` using a free-tier project from [Google AI Studio](https://aistudio.google.com/apikey). The file is ignored by Git.
 
-The model can add context to ambiguous wording, while code preserves reliable policy decisions and keeps the offline workflow reproducible. Neither path follows email instructions, opens links or retrieves attachments.
+```sh
+npm start -- --gemini-model gemini-3.5-flash-lite
+npm run evaluate -- --gemini-model gemini-3.5-flash-lite
+npm run evaluate:unseen -- --gemini-model gemini-3.5-flash-lite
+```
+
+The alternative local model is Ollama. With Ollama installed and running, use `ollama pull qwen2.5:3b` and `npm start -- --ollama-model qwen2.5:3b`. The default CLI and dashboard remain available offline.
+
+## Design and decisions
+
+| Stage | Method and rationale |
+| --- | --- |
+| Safety screening | Code checks suspicious role overrides, credential requests, creator-paid deposits and phishing links before inference or drafting. This keeps flagged emails out of the model and prevents them receiving a reply draft. |
+| Extract terms | Rules normalize common amounts, currencies, deadlines, platforms, deliverable counts, cash/gifting and usage rights. Optional AI locates exact evidence and proposes supported deliverable types for unfamiliar wording. Code validates the evidence, preserves existing parsed terms and requires confirmation of a model-inferred scope. |
+| Group conversations | Code processes emails in chronological order, joins sender/subject threads and links an agency handoff when it explicitly matches one existing brand deal. Updated fields replace earlier claims and retain source email IDs. |
+| Classify and assess | Code assigns one of `deal_offer`, `needs_more_info`, `not_a_fit`, `scam_or_phishing` or `spam`. Rate-card arithmetic, USD conversion, exclusivity windows, content policies, usage limits and deadline checks use the supplied profile. These decisions need consistent evidence and arithmetic. |
+| Recommend and draft | Code chooses accept, negotiate, ask for details, decline, ignore or report. Templates provide personalized greetings, amounts, questions and signatures where appropriate. Drafts are for creator review, and there is no sending capability. |
+
+For example, E-01, E-02 and E-11 form one Dew Lab deal. The latest offer is INR 100,000 for two reels and three stories, below the INR 110,000 base rate. The tool recommends negotiation and asks the creator to verify the agency before sharing billing details.
+
+Email content is untrusted. The model receives only eligible subjects and bodies, with no profile access or tools. The online model is explicitly opt-in, because [Google may use free-tier inputs for product improvement](https://aistudio.google.com/docs/pricing). Use fictional or approved data in cloud mode. A model failure falls back to rules, with the failure visible in the run statistics. Rule-based safety screening has known limits on unfamiliar attacks.
 
 ## Evaluation
 
-Measured against [expected answers for all 15 emails](data/expected.json) using an exact field evaluator. The [12-email regression set](data/unseen_inbox.json) has its own [expected answers](data/unseen_expected.json). Results are recorded under `results/`.
+I evaluated all 15 emails against [expected categories and key fields](data/expected.json), plus expected deal groups, actions and risk flags. `npm run evaluate` computes exact matches and prints discrepancies. I also evaluated [12 additional synthetic emails](data/unseen_inbox.json) against [their expected answers](data/unseen_expected.json) using `npm run evaluate:unseen`.
 
-| Metric | Fixture, offline | Fixture, Gemini | Regression, before safety fix | Regression, offline | Regression, Gemini |
+### Results
+
+| Metric | Fixture offline | Fixture Gemini | Regression before safety fix | Regression offline | Regression Gemini |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Categories | 15/15 | 15/15 | 8/12 | 10/12 | 11/12 |
+| Email categories | 15/15 | 15/15 | 8/12 | 10/12 | 11/12 |
 | Annotated fields | 72/72 | 72/72 | 43/50 | 46/50 | 48/50 |
-| Deal groups | 13/13 | 13/13 | 12/12 | 12/12 | 12/12 |
-| Next steps | 13/13 | 13/13 | 8/12 | 10/12 | 10/12 |
-| Exact risk sets | 12/13 | 12/13 | 10/12 | 12/12 | 10/12 |
+| Exact deal groups | 13/13 | 13/13 | 12/12 | 12/12 | 12/12 |
+| Recommended actions | 13/13 | 13/13 | 8/12 | 10/12 | 10/12 |
+| Exact risk flag sets | 12/13 | 12/13 | 10/12 | 12/12 | 10/12 |
 
-[Fixture results](results/fixture-offline.json) · [Live fixture](results/fixture-gemini.json) · [12-email baseline](results/unseen-12-before-safety.json) · [12-email offline](results/unseen-12-offline.json) · [12-email Gemini](results/unseen-12-gemini.json)
+All 16 automated tests passed on both tested Node versions. Live Gemini completed all 19 eligible calls across the two datasets. Flagged emails and newsletters are excluded from model calls.
 
-- **What's measured:** The fixture and regression tests. The [earlier 10-email baseline](results/unseen-10-baseline.json) scored 4/10 categories before the first generalization fixes. The two added safety cases now pass, and both produce no draft and no model request.
-- **What's unmeasured:** Independent generalization on real inboxes. The fixture and several regression examples informed the rules. Live Ollama was unavailable; Gemini was measured directly.
-- **Known misses:** E-06 adds a currency-confirmation flag for “25k” beyond the frozen annotation. U-08 and U-10 miss unconventional YouTube scope wording offline. Gemini recognizes both scopes, but U-10 still misses the cash fee because its price wording lacks a recognized fee context. The Gemini results deliberately request review on both scopes before accepting, producing two extra risk flags.
-- **Judgment calls:** E-06 remains a deal offer despite low pay, E-09 is the task's allowed barter offer, and E-12 remains an offer with a passed date and a clarification action.
+[Offline fixture](results/fixture-offline.json) · [Gemini fixture](results/fixture-gemini.json) · [Regression baseline](results/unseen-12-before-safety.json) · [Offline regression](results/unseen-12-offline.json) · [Gemini regression](results/unseen-12-gemini.json)
 
-## Cost and throughput
+### What it gets wrong and why
 
-The latest offline fixture completed in about 174 ms, or 12 ms/email, with zero model fees. Five warmed in-memory runs of a synthetic 1,000-email batch took 88–122 ms in the earlier revision (median 120 ms); this excludes startup, file I/O and cloud inference.
+- E-06 has an extra currency-confirmation risk because “25k” names an amount without a currency. INR is assumed for the rate comparison and explicitly marked for confirmation.
+- U-08 and U-10 use unconventional YouTube scope wording. Offline rules miss both deliverable types. Gemini recognizes them, and the code adds a scope-review flag before accepting. That accounts for two additional action/risk discrepancies. U-10 still lacks the INR 190,000 fee because its phrasing is outside the deterministic fee parser's coverage.
+- The two added scam examples, a request for Riya's UPI PIN and a creator-paid deposit hidden inside an attractive offer, now produce `scam_or_phishing`, `report` and no reply draft or model request.
+- A below-rate offer (E-06), a barter offer (E-09) and an expired paid offer (E-12) remain offers. Their recommended actions express the associated commercial and timing problems.
 
-The expanded Gemini set completed eight eligible calls for 12 emails in 32.6 seconds, used 3,032 tokens and had no failures. The live fixture completed 11 eligible calls in 46.2 seconds (3.1 s/email) and used 4,494 tokens. Both completed without failures. Earlier 10-email results are preserved in `results/`. Requests are paced at least 4.5 seconds apart and temporary 502/503/504 errors get at most two retries. At roughly 4.1 seconds per eligible call in this run, 1,000 eligible emails would take about 68 minutes of serial processing. Project quotas can limit the free tier below that volume. At [listed Gemini paid prices](https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite), an illustrative 500 input and 150 output tokens costs about $0.000525/email ($0.53 per 1,000); eligible free-tier requests within quota are free. I made no billing changes for these experiments.
+The 15 provided examples and several regression examples informed the rules. These are reproducible fixture/regression scores; they do not establish accuracy on unseen real inboxes. The [earlier ten-email baseline](results/unseen-10-baseline.json) scored 4/10 categories. Keeping the baseline and remaining failures shows where the revisions helped. Ollama was tested with simulated and unavailable-service responses; its live accuracy remains unmeasured.
 
-## Another week
+## Cost and performance at 1,000 emails/day
 
-- Evaluate on independently annotated, anonymized inboxes and expand adversarial examples.
-- Route only uncertain extraction cases to the model, index threads and persist extraction caches.
-- Add a second, independent safety classifier and evidence review UI before draft generation.
-- Use actual thread IDs and human-confirmed agency cross-references for grouping.
+| Run | Emails | Time | Cost |
+| --- | ---: | ---: | --- |
+| Offline fixture | 15 | 174 ms total, about 12 ms/email | $0 model fees |
+| Earlier offline benchmark, warmed in memory | 1,000 | 88–122 ms, median 120 ms | $0 model fees |
+| Gemini fixture | 15 | 46.2 s total, 3.1 s/email | Free within eligible project quota |
+| Gemini regression | 12 | 32.6 s total, 2.7 s/email | Free within eligible project quota |
+
+The Gemini runs used 4,494 and 3,032 tokens respectively with 11 and 8 completed calls. The reported latency includes request pacing. The 4.5-second minimum interval puts 1,000 eligible sequential calls at around 75 minutes before retries or quota limits. Free-tier quotas may be lower than 1,000 requests/day.
+
+Using the [listed Gemini 3.5 Flash-Lite paid rates](https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite), an illustrative 500 input tokens and 150 output tokens costs about $0.000525 per email, or $0.53 per 1,000. This is an estimate; I made no billing changes for the assignment.
+
+At that scale, I would invoke the model only for uncertain terms, persist the extraction cache, index thread and brand lookups, and measure representative workloads. Retryable service errors currently receive at most two retries before fallback.
+
+## What I would build with another week
+
+- Create an independently annotated, anonymized evaluation set with more scam, ambiguous pricing and multi-platform cases.
+- Add a second safety check for credential requests and suspicious links, with manual review of flagged messages.
+- Improve extraction of unusual fee and deliverable language, then compare rules-only and model-assisted performance.
+- Use real email thread IDs, attachment review and an evidence review screen to improve grouping and creator confidence.
 
 ## AI coding tools
 
-I asked Codex to implement the assignment, convert it to TypeScript, add the dashboard and test it. I had a second AI assistant review the result twice and fed its findings back to Codex. Codex helped revise the expected answers and rules, write regression tests, integrate Gemini, run the evaluator and verify the committed outputs. I ran the original npm commands and tried the dashboard myself, including identifying the download issue. I keep the known misses visible in the evaluation. My local Gemini key is stored in the ignored `.env` file. The evaluation scores are generated by the evaluator from the annotated data and observed output.
+I asked OpenAI Codex to implement the assignment, port it to TypeScript, build the optional dashboard and help develop the evaluator and expected-answer annotations. I used a second AI assistant to review the result and fed its findings back to Codex. Those reviews led to fixes for cash phrases, credential and deposit scams, export downloads, and a separate regression set. Codex integrated Gemini and ran the regression tests and live model evaluations. I ran the npm commands locally and tried the dashboard, including identifying the download problem. I kept the remaining misses in the evaluation and stored my Gemini credential only in an ignored local `.env` file.
