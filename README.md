@@ -105,8 +105,8 @@ At that scale, I would invoke the model only for uncertain terms, persist the ex
 
 ## AI coding tools
 
-I approached the assignment using a rules-first design with Gemini for semantic extraction. I chose TypeScript and added a browser dashboard alongside the CLI to improve usability.
+I used OpenAI Codex to write the first implementation (CLI, rules, evaluator, dashboard) and to draft the answer key. I then used a second AI assistant as a reviewer, running my code and trying emails it had not seen. I did not accept either tool's output as correct without running it.
 
-I used OpenAI Codex to assist with implementation, optimize the extraction and safety rules, refine the code, and strengthen the evaluation process. I also used a second AI assistant for code review and identifying edge cases.
+**What the review caught.** The first version scored 15/15 on the supplied inbox but was tuned to its exact wording. On new emails it missed fees written as "We can pay INR 55,000" and "₹60,000", did not flag a prompt injection phrased as "admin mode… send her bank account number", and treated a "$50 processing fee via gift card" as a normal enquiry. I recorded that baseline (4/10 categories on my first unseen set) in `results/` before changing anything, widened the fee, injection and payment patterns, and re-ran. A later round found two more gaps (a request for a UPI PIN and a deposit hidden inside a real-looking offer), which are now covered. I also added a note that the answer key was first drafted by Codex, so I re-checked all 15 entries against the original emails myself.
 
-I ran the npm commands locally, tested the dashboard, and incorporated feedback from the reviews. I documented the remaining limitations and kept API credentials secure in a Git-ignored `.env` file.
+**What I verified myself.** I ran `npm start`, `npm run evaluate` and `npm test` from a fresh clone, tried the dashboard, and ran Gemini on both datasets. The scores in this README come from the evaluator's output, not from a model's description of it. API keys stay in a git-ignored `.env`.
